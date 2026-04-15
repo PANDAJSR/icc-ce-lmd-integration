@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:fi="using:FluentIcons.Avalonia"
+             mc:Ignorable="d"
+             d:DesignWidth="300"
+             d:DesignHeight="300"
+             x:Class="IccCeLmdIntegration.Widgets.IccCeLauncherWidget">
+
+    <UserControl.Styles>
+        <Style Selector="Button.launch-button">
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="MinWidth" Value="80" />
+            <Setter Property="MinHeight" Value="80" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border x:Name="RootBorder"
+            CornerRadius="24"
+            ClipToBounds="True"
+            BorderThickness="0"
+            Padding="0">
+        <Grid>
+            <Border x:Name="CardBackground"
+                    CornerRadius="24"
+                    ClipToBounds="True">
+                <Border x:Name="CardBorder"
+                        CornerRadius="24"
+                        Background="#FCFBFA"
+                        BorderBrush="#E8E8E8"
+                        BorderThickness="1"
+                        Padding="12">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="8"
+                                    HorizontalAlignment="Center">
+                            <Button x:Name="RandoneButton"
+                                    Classes="launch-button"
+                                    Background="#14D43C33"
+                                    Click="OnRandoneClick">
+                                <StackPanel Spacing="4"
+                                            HorizontalAlignment="Center">
+                                    <fi:SymbolIcon Symbol="Person"
+                                                   IconVariant="Filled"
+                                                   FontSize="24"
+                                                   Foreground="#D43C33"
+                                                   HorizontalAlignment="Center" />
+                                    <TextBlock x:Name="RandoneText"
+                                               Text="单次抽"
+                                               FontSize="11"
+                                               FontWeight="Medium"
+                                               Foreground="#2B2F35"
+                                               HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="RandButton"
+                                    Classes="launch-button"
+                                    Background="#14FF6B35"
+                                    Click="OnRandClick">
+                                <StackPanel Spacing="4"
+                                            HorizontalAlignment="Center">
+                                    <fi:SymbolIcon Symbol="People"
+                                                   IconVariant="Filled"
+                                                   FontSize="24"
+                                                   Foreground="#FF6B35"
+                                                   HorizontalAlignment="Center" />
+                                    <TextBlock x:Name="RandText"
+                                               Text="随机抽"
+                                               FontSize="11"
+                                               FontWeight="Medium"
+                                               Foreground="#2B2F35"
+                                               HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="8"
+                                    HorizontalAlignment="Center">
+                            <Button x:Name="TimerButton"
+                                    Classes="launch-button"
+                                    Background="#145A7CC8"
+                                    Click="OnTimerClick">
+                                <StackPanel Spacing="4"
+                                            HorizontalAlignment="Center">
+                                    <fi:SymbolIcon Symbol="Clock"
+                                                   IconVariant="Filled"
+                                                   FontSize="24"
+                                                   Foreground="#5A7CC8"
+                                                   HorizontalAlignment="Center" />
+                                    <TextBlock x:Name="TimerText"
+                                               Text="计时器"
+                                               FontSize="11"
+                                               FontWeight="Medium"
+                                               Foreground="#2B2F35"
+                                               HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="WhiteboardButton"
+                                    Classes="launch-button"
+                                    Background="#1414D43C"
+                                    Click="OnWhiteboardClick">
+                                <StackPanel Spacing="4"
+                                            HorizontalAlignment="Center">
+                                    <fi:SymbolIcon Symbol="Board"
+                                                   IconVariant="Filled"
+                                                   FontSize="24"
+                                                   Foreground="#14D43C"
+                                                   HorizontalAlignment="Center" />
+                                    <TextBlock x:Name="WhiteboardText"
+                                               Text="白板"
+                                               FontSize="11"
+                                               FontWeight="Medium"
+                                               Foreground="#2B2F35"
+                                               HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+
+                        <Border x:Name="StatusBorder"
+                                Margin="0,4,0,0"
+                                Padding="8,4"
+                                CornerRadius="8"
+                                Background="#0C000000"
+                                HorizontalAlignment="Center"
+                                IsVisible="False">
+                            <TextBlock x:Name="StatusText"
+                                       Text=""
+                                       FontSize="10"
+                                       Foreground="#7A8088"
+                                       HorizontalAlignment="Center" />
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

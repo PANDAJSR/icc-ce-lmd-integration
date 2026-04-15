@@ -1,0 +1,10 @@
+{
+  "id": "IccCeLmdIntegration",
+  "name": "ICC-CE Integration",
+  "description": "Integrates ICC-CE functionality with LanMountainDesktop: quick launch panel for random selection, timer, whiteboard, and auto fold/unfold.",
+  "author": "Developer",
+  "version": "0.0.1",
+  "apiVersion": "4.0.0",
+  "entranceAssembly": "IccCeLmdIntegration.dll",
+  "sharedContracts": []
+}
