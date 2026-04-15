@@ -126,6 +126,13 @@ IccCeLmdIntegration/
 
 本项目基于 **GPL-3.0** 许可证开源。
 
+<!-- iccce-release-info:start -->
+- Current version: 0.0.1
+- Current release tag: v0.0.1
+- Current root package: IccCeLmdIntegration.0.0.1.laapp
+- Published assets: .laapp, sha256.txt, md5.txt
+<!-- iccce-release-info:end -->
+
 ---
 
 ## English Description

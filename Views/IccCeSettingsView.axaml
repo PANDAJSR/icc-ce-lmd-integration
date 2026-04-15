@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:fi="using:FluentIcons.Avalonia"
+             xmlns:vm="using:IccCeLmdIntegration.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="600"
+             d:DesignHeight="500"
+             x:Class="IccCeLmdIntegration.Views.IccCeSettingsView"
+             x:DataType="vm:IccCeSettingsViewModel">
+
+    <ScrollViewer Background="Transparent"
+                  HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20"
+                    Spacing="16">
+
+            <TextBlock Text="{Binding PageTitle}"
+                       FontSize="24"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,8" />
+
+            <TextBlock Text="{Binding GeneralSectionDescription}"
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,0,0,12" />
+
+            <StackPanel Spacing="12">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding IccPathLabel}"
+                               FontSize="14"
+                               FontWeight="Medium" />
+                    <TextBlock Text="{Binding IccPathDescription}"
+                               FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBox Text="{Binding IccPath, Mode=TwoWay}"
+                             Watermark="C:\Program Files\ICC-CE\ICC-CE.exe"
+                             Margin="0,4,0,0" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+                    <ToggleSwitch IsChecked="{Binding AutoLaunch, Mode=TwoWay}"
+                                  OnContent="{Binding AutoLaunchLabel}"
+                                  OffContent="{Binding AutoLaunchLabel}" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Text="{Binding AutoFoldSectionDescription}"
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,8,0,12" />
+
+            <StackPanel Spacing="12">
+                <ToggleSwitch IsChecked="{Binding AutoFold, Mode=TwoWay}"
+                              OnContent="{Binding AutoFoldLabel}"
+                              OffContent="{Binding AutoFoldLabel}" />
+
+                <ToggleSwitch IsChecked="{Binding AutoUnfold, Mode=TwoWay}"
+                              OnContent="{Binding AutoUnfoldLabel}"
+                              OffContent="{Binding AutoUnfoldLabel}" />
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding MonitorIntervalLabel}"
+                               FontSize="14"
+                               FontWeight="Medium" />
+                    <TextBlock Text="{Binding MonitorIntervalDescription}"
+                               FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <NumericUpDown Value="{Binding MonitorInterval, Mode=TwoWay}"
+                                   Minimum="100"
+                                   Maximum="5000"
+                                   Increment="100"
+                                   FormatString="0"
+                                   Width="120"
+                                   Margin="0,4,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="12"
+                        Margin="0,16,0,0">
+                <Button Content="{Binding ResetText}"
+                        Click="OnResetClick"
+                        Padding="16,8" />
+                <Button Content="{Binding SaveText}"
+                        Click="OnSaveClick"
+                        Padding="16,8" />
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

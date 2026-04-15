@@ -3,6 +3,8 @@ using LanMountainDesktop.PluginSdk;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using IccCeLmdIntegration.Services;
+using IccCeLmdIntegration.ViewModels;
+using IccCeLmdIntegration.Views;
 using IccCeLmdIntegration.Widgets;
 
 namespace IccCeLmdIntegration;
@@ -29,6 +31,19 @@ public sealed class Plugin : PluginBase
             var settingsService = provider.GetRequiredService<IccCeSettingsService>();
             return new IccCeProcessService(settingsService);
         });
+
+        services.AddTransient<IccCeSettingsViewModel>(provider =>
+        {
+            var settingsService = provider.GetRequiredService<IccCeSettingsService>();
+            return new IccCeSettingsViewModel(settingsService, localizer);
+        });
+
+        services.AddPluginSettingsSection<IccCeSettingsView>(
+            id: "iccce-settings",
+            titleLocalizationKey: "settings.page_title",
+            descriptionLocalizationKey: "plugin.description",
+            iconKey: "Apps",
+            sortOrder: 0);
 
         services.AddPluginDesktopComponent<IccCeLauncherWidget>(
             CreateLauncherComponentOptions(localizer));
